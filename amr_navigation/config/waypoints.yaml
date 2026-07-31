@@ -1,0 +1,32 @@
+mission_manager:
+  ros__parameters:
+
+    waypoint_count: 4
+
+    waypoint_0:
+      name:  "Shelf_A"
+      x:      0.0
+      y:      5.5
+      yaw:    1.57    
+
+    waypoint_1:
+      name:  "Shelf_B_Left"
+      x:     -4.0
+      y:      0.5
+      yaw:    1.57    
+      
+    waypoint_2:
+      name:  "Shelf_B_Right"
+      x:      4.0
+      y:      0.5
+      yaw:    1.57    
+
+    waypoint_3:
+      name:  "Charging_Station"
+      x:     -9.5
+      y:      8.5
+      yaw:    0.0    
+
+    loop_mission:      true   
+    waypoint_pause_sec: 2.0   
+    max_retries:        3     

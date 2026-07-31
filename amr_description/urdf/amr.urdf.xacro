@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find amr_description)/urdf/sensors.xacro"/>
+
+  <xacro:property name="chassis_length"  value="0.6"/>
+  <xacro:property name="chassis_width"   value="0.5"/>
+  <xacro:property name="chassis_height"  value="0.2"/>
+  <xacro:property name="chassis_mass"    value="5.0"/>
+
+  <xacro:property name="wheel_radius"    value="0.1"/>
+  <xacro:property name="wheel_length"    value="0.05"/>
+  <xacro:property name="wheel_mass"      value="0.3"/>
+  <xacro:property name="wheel_y_offset"  value="0.28"/>
+  <xacro:property name="wheel_x_offset"  value="0.08"/>
+  <xacro:property name="wheel_z_offset"  value="-0.1"/>
+
+  <xacro:property name="caster_radius"   value="0.05"/>
+  <xacro:property name="caster_mass"     value="0.1"/>
+  <xacro:property name="caster_x"        value="-0.20"/>
+  <xacro:property name="caster_z"        value="-0.15"/>
+
+  <xacro:property name="lidar_radius"    value="0.05"/>
+  <xacro:property name="lidar_length"    value="0.07"/>
+  <xacro:property name="lidar_mass"      value="0.2"/>
+  <xacro:property name="lidar_x"         value="0.10"/>
+  <xacro:property name="lidar_z"         value="0.14"/>
+
+  <xacro:property name="imu_x_size"      value="0.04"/>
+  <xacro:property name="imu_y_size"      value="0.03"/>
+  <xacro:property name="imu_z_size"      value="0.01"/>
+  <xacro:property name="imu_mass"        value="0.05"/>
+  <xacro:property name="imu_z"           value="0.11"/>
+
+  <xacro:property name="cam_x_size"      value="0.06"/>
+  <xacro:property name="cam_y_size"      value="0.12"/>
+  <xacro:property name="cam_z_size"      value="0.04"/>
+  <xacro:property name="cam_mass"        value="0.1"/>
+  <xacro:property name="cam_x"           value="0.33"/>
+  <xacro:property name="cam_z"           value="0.05"/>
+
+
+  <ros2_control name="amr_system"
+                type="system">
+
+    <hardware>
+
+      <plugin>
+        gz_ros2_control/GazeboSimSystem
+      </plugin>
+
+    </hardware>
+
+    <joint name="left_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+    <joint name="right_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+  </ros2_control>
+
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertial>
+      <mass value="${m}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="${(1/12) * m * (y*y + z*z)}" ixy="0.0" ixz="0.0"
+        iyy="${(1/12) * m * (x*x + z*z)}" iyz="0.0"
+        izz="${(1/12) * m * (x*x + y*y)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertia" params="m r l">
+    <inertial>
+      <mass value="${m}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="${(1/12) * m * (3*r*r + l*l)}" ixy="0.0" ixz="0.0"
+        iyy="${(1/12) * m * (3*r*r + l*l)}" iyz="0.0"
+        izz="${(1/2)  * m * r*r}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="sphere_inertia" params="m r">
+    <inertial>
+      <mass value="${m}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="${(2/5) * m * r*r}" ixy="0.0" ixz="0.0"
+        iyy="${(2/5) * m * r*r}" iyz="0.0"
+        izz="${(2/5) * m * r*r}"/>
+    </inertial>
+  </xacro:macro>
+
+
+  <xacro:macro name="wheel" params="name y_offset x_offset:=0">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+        </geometry>
+        <material name="black">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="${wheel_mass}" r="${wheel_radius}" l="${wheel_length}"/>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="${x_offset} ${y_offset} ${wheel_z_offset}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- CASTER — auto-called inside amr macro -->
+  <xacro:macro name="caster" params="name x z">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+        <material name="gray">
+          <color rgba="0.5 0.5 0.5 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+      </collision>
+      <xacro:sphere_inertia m="${caster_mass}" r="${caster_radius}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="${x} 0 ${z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- LIDAR — auto-called inside amr macro -->
+  <xacro:macro name="lidar" params="name x z">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${lidar_radius}" length="${lidar_length}"/>
+        </geometry>
+        <material name="red">
+          <color rgba="1 0 0 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${lidar_radius}" length="${lidar_length}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="${lidar_mass}" r="${lidar_radius}" l="${lidar_length}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="${x} 0 ${z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- IMU — auto-called inside amr macro -->
+  <xacro:macro name="imu" params="name z">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${imu_x_size} ${imu_y_size} ${imu_z_size}"/>
+        </geometry>
+        <material name="green">
+          <color rgba="0 1 0 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${imu_x_size} ${imu_y_size} ${imu_z_size}"/>
+        </geometry>
+      </collision>
+      <xacro:box_inertia m="${imu_mass}" x="${imu_x_size}" y="${imu_y_size}" z="${imu_z_size}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="0 0 ${z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- CAMERA — auto-called inside amr macro -->
+  <xacro:macro name="camera" params="name x z">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${cam_x_size} ${cam_y_size} ${cam_z_size}"/>
+        </geometry>
+        <material name="yellow">
+          <color rgba="1 1 0 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${cam_x_size} ${cam_y_size} ${cam_z_size}"/>
+        </geometry>
+      </collision>
+      <xacro:box_inertia m="${cam_mass}" x="${cam_x_size}" y="${cam_y_size}" z="${cam_z_size}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="${x} 0 ${z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+
+  <xacro:macro name="amr_robot">
+
+    <!-- Chassis -->
+    <link name="base_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+        </geometry>
+        <material name="blue">
+          <color rgba="0 0 1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+        </geometry>
+      </collision>
+      <xacro:box_inertia m="${chassis_mass}"
+                         x="${chassis_length}"
+                         y="${chassis_width}"
+                         z="${chassis_height}"/>
+    </link>
+
+    <!-- All links auto-spawned — no manual calls needed outside -->
+    <xacro:wheel  name="left_wheel"   y_offset="${wheel_y_offset}"  x_offset="${wheel_x_offset}"/>
+    <xacro:wheel  name="right_wheel"  y_offset="${-wheel_y_offset}" x_offset="${wheel_x_offset}"/>
+    <xacro:caster name="caster_wheel" x="${caster_x}" z="${caster_z}"/>
+    <xacro:lidar  name="lidar_link"   x="${lidar_x}"   z="${lidar_z}"/>
+    <xacro:imu    name="imu_link"     z="${imu_z}"/>
+    <xacro:camera name="camera_link"  x="${cam_x}"     z="${cam_z}"/>
+
+  </xacro:macro>
+
+
+  <xacro:amr_robot/>
+
+  <!-- Gazebo ros2_control plugin — loads hardware into Gazebo directly -->
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find amr_bringup)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

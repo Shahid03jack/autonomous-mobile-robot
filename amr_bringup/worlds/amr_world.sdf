@@ -1,0 +1,320 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="warehouse">
+
+    <!-- ── Physics ─────────────────────────────────────────────── -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- ── Plugins ───────────────────────────────────────────────── -->
+    <plugin filename="gz-sim-physics-system"        name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"  name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system"        name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system"        name="gz::sim::systems::Contact"/>
+
+    <!-- ── Lighting ─────────────────────────────────────────────── -->
+    <light type="directional" name="overhead">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>1.0 0.98 0.95 1</diffuse>
+      <specular>0.6 0.6 0.6 1</specular>
+      <direction>0.0 0.0 -1.0</direction>
+      <intensity>1.4</intensity>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>10 0 8 0 0 0</pose>
+      <diffuse>0.45 0.47 0.52 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.6 0.0 -0.8</direction>
+    </light>
+
+    <!-- ── Ground floor ─────────────────────────────────────────── -->
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="col">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material>
+            <ambient>0.45 0.45 0.42 1</ambient>
+            <diffuse>0.65 0.65 0.60 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ── Outer walls ───────────────────────────────────────────── -->
+    <!-- North -->
+    <model name="wall_north">
+      <static>true</static><pose>0 10 2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>24.4 0.25 4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>24.4 0.25 4</size></box></geometry>
+          <material><ambient>0.70 0.72 0.75 1</ambient><diffuse>0.85 0.87 0.90 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South left -->
+    <model name="wall_south_left">
+      <static>true</static><pose>-7 -10 2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10 0.25 4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>10 0.25 4</size></box></geometry>
+          <material><ambient>0.70 0.72 0.75 1</ambient><diffuse>0.85 0.87 0.90 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South right -->
+    <model name="wall_south_right">
+      <static>true</static><pose>7 -10 2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10 0.25 4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>10 0.25 4</size></box></geometry>
+          <material><ambient>0.70 0.72 0.75 1</ambient><diffuse>0.85 0.87 0.90 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South header above door -->
+    <model name="wall_south_header">
+      <static>true</static><pose>0 -10 3.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4 0.25 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4 0.25 1.0</size></box></geometry>
+          <material><ambient>0.70 0.72 0.75 1</ambient><diffuse>0.85 0.87 0.90 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East -->
+    <model name="wall_east">
+      <static>true</static><pose>12 0 2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 20 4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 20 4</size></box></geometry>
+          <material><ambient>0.68 0.70 0.73 1</ambient><diffuse>0.82 0.84 0.87 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West -->
+    <model name="wall_west">
+      <static>true</static><pose>-12 0 2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 20 4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 20 4</size></box></geometry>
+          <material><ambient>0.68 0.70 0.73 1</ambient><diffuse>0.82 0.84 0.87 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ── Support pillars ───────────────────────────────────────── -->
+    <model name="pillar_nw"><static>true</static><pose>-9  7 2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.4 0.4 4</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 4</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link></model>
+    <model name="pillar_ne"><static>true</static><pose> 9  7 2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.4 0.4 4</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 4</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link></model>
+    <model name="pillar_sw"><static>true</static><pose>-9 -3 2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.4 0.4 4</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 4</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link></model>
+    <model name="pillar_se"><static>true</static><pose> 9 -3 2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.4 0.4 4</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 4</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse><specular>0.3 0.3 0.3 1</specular></material></visual></link></model>
+
+    <!-- Rack A uprights -->
+    <model name="rackA_left"> <static>true</static><pose>-8 7 1.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 0.6 3.0</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.6 3.0</size></box></geometry><material><ambient>0.6 0.25 0.0 1</ambient><diffuse>0.9 0.40 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackA_right"><static>true</static><pose> 8 7 1.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 0.6 3.0</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.6 3.0</size></box></geometry><material><ambient>0.6 0.25 0.0 1</ambient><diffuse>0.9 0.40 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+
+    <!-- Rack A shelf beams -->
+    <model name="rackA_shelf1"><static>true</static><pose>0 7 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.6 0.25 0.0 1</ambient><diffuse>0.9 0.40 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackA_shelf2"><static>true</static><pose>0 7 1.2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.6 0.25 0.0 1</ambient><diffuse>0.9 0.40 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackA_shelf3"><static>true</static><pose>0 7 2.0 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.6 0.25 0.0 1</ambient><diffuse>0.9 0.40 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+
+    <model name="rackA_base">
+      <static>true</static>
+      <pose>0 7 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>16.2 0.5 0.50</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>16.2 0.5 0.50</size></box></geometry>
+          <material>
+            <ambient>0.40 0.18 0.0 1</ambient>
+            <diffuse>0.60 0.28 0.0 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack A boxes -->
+    <model name="rackA_box1"><static>true</static><pose>-6 7 0.70 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="rackA_box2"><static>true</static><pose>-3 7 0.70 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.8 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="rackA_box3"><static>true</static><pose> 2 7 0.70 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="rackA_box4"><static>true</static><pose> 6 7 1.35 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+
+    <!-- Rack B uprights -->
+    <model name="rackB_left"> <static>true</static><pose>-8 2 1.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 0.6 3.0</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.6 3.0</size></box></geometry><material><ambient>0.05 0.20 0.55 1</ambient><diffuse>0.10 0.35 0.80 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackB_right"><static>true</static><pose> 8 2 1.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 0.6 3.0</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.6 3.0</size></box></geometry><material><ambient>0.05 0.20 0.55 1</ambient><diffuse>0.10 0.35 0.80 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+
+    <!-- Rack B shelf beams -->
+    <model name="rackB_shelf1"><static>true</static><pose>0 2 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.05 0.20 0.55 1</ambient><diffuse>0.10 0.35 0.80 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackB_shelf2"><static>true</static><pose>0 2 1.2 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.05 0.20 0.55 1</ambient><diffuse>0.10 0.35 0.80 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+    <model name="rackB_shelf3"><static>true</static><pose>0 2 2.0 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>16.2 0.5 0.08</size></box></geometry></collision><visual name="v"><geometry><box><size>16.2 0.5 0.08</size></box></geometry><material><ambient>0.05 0.20 0.55 1</ambient><diffuse>0.10 0.35 0.80 1</diffuse><specular>0.4 0.4 0.4 1</specular></material></visual></link></model>
+
+    <!-- Rack B BASE PANEL -->
+    <model name="rackB_base">
+      <static>true</static>
+      <pose>0 2 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>16.2 0.5 0.50</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>16.2 0.5 0.50</size></box></geometry>
+          <material>
+            <ambient>0.03 0.14 0.38 1</ambient>
+            <diffuse>0.06 0.22 0.55 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack B boxes -->
+    <model name="rackB_box1"><static>true</static><pose>-5 2 0.70 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.7 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.7 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="rackB_box2"><static>true</static><pose> 1 2 0.70 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="rackB_box3"><static>true</static><pose> 5 2 1.35 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.8 0.4 0.35</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.4 0.35</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+
+    <!-- ── Loading dock pallets ──────────────────────────────────── -->
+    <model name="pallet1"><static>true</static><pose>-8 -7.5 0.08 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 0.8 0.15</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 0.8 0.15</size></box></geometry><material><ambient>0.55 0.45 0.0 1</ambient><diffuse>0.80 0.65 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pallet2"><static>true</static><pose>-5 -8.0 0.08 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 0.8 0.15</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 0.8 0.15</size></box></geometry><material><ambient>0.55 0.45 0.0 1</ambient><diffuse>0.80 0.65 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pallet3"><static>true</static><pose> 5 -7.5 0.08 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 0.8 0.15</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 0.8 0.15</size></box></geometry><material><ambient>0.55 0.45 0.0 1</ambient><diffuse>0.80 0.65 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+    <model name="pallet4"><static>true</static><pose> 8 -8.0 0.08 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>1.2 0.8 0.15</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 0.8 0.15</size></box></geometry><material><ambient>0.55 0.45 0.0 1</ambient><diffuse>0.80 0.65 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link></model>
+
+    <!-- Boxes on pallets -->
+    <model name="pdock_box1"><static>true</static><pose>-8 -7.5 0.40 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.6 0.45</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.6 0.45</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+    <model name="pdock_box2"><static>true</static><pose>-5 -8.0 0.40 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.6 0.6 0.45</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.6 0.45</size></box></geometry><material><ambient>0.45 0.28 0.10 1</ambient><diffuse>0.65 0.42 0.18 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual></link></model>
+
+    <!-- ── Charging station ──────────────────────────────────────── -->
+    <model name="charging_station">
+      <static>true</static>
+      <pose>-10.5 9 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 0.6 0.8</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>1.0 0.6 0.8</size></box></geometry>
+          <material>
+            <ambient>0.30 0.10 0.55 1</ambient>
+            <diffuse>0.50 0.20 0.85 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- WP0 — Shelf_A — GREEN — 1 stripe -->
+    <model name="wp0_shelf_a">
+      <static>true</static>
+      <pose>0.0 5.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="disc">
+          <geometry><cylinder><radius>0.40</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.0 0.50 0.0 1</ambient><diffuse>0.0 0.85 0.0 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        </visual>
+        <visual name="stripe1">
+          <pose>0 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.08 0.38 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- WP1 — Shelf_B_Left — BLUE — 2 stripes -->
+    <model name="wp1_shelf_b_left">
+      <static>true</static>
+      <pose>-4.0 0.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="disc">
+          <geometry><cylinder><radius>0.40</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.0 0.20 0.70 1</ambient><diffuse>0.1 0.35 0.95 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        </visual>
+        <visual name="stripe1">
+          <pose>-0.10 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.07 0.36 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe2">
+          <pose> 0.10 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.07 0.36 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- WP2 — Shelf_B_Right — CYAN — 3 stripes -->
+    <model name="wp2_shelf_b_right">
+      <static>true</static>
+      <pose>4.0 0.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="disc">
+          <geometry><cylinder><radius>0.40</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.0 0.55 0.65 1</ambient><diffuse>0.0 0.85 0.90 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        </visual>
+        <visual name="stripe1">
+          <pose>-0.14 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.34 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe2">
+          <pose> 0.00 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.34 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe3">
+          <pose> 0.14 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.34 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- WP3 — Charging_Station — PURPLE — 4 stripes -->
+    <model name="wp3_charging">
+      <static>true</static>
+      <pose>-9.5 8.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="disc">
+          <geometry><cylinder><radius>0.40</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.35 0.0 0.60 1</ambient><diffuse>0.55 0.1 0.90 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        </visual>
+        <visual name="stripe1">
+          <pose>-0.18 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.32 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe2">
+          <pose>-0.06 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.32 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe3">
+          <pose> 0.06 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.32 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="stripe4">
+          <pose> 0.18 0 0.02 0 0 0</pose>
+          <geometry><box><size>0.06 0.32 0.02</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
